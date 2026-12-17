@@ -262,7 +262,20 @@ class rule implements rule_interface
 	{
 		// Prepare the text for storage
 		$uid = $bitfield = $flags = '';
-		generate_text_for_storage($message, $uid, $bitfield, $flags, $this->message_bbcode_enabled(), $this->message_magic_url_enabled(), $this->message_smilies_enabled());
+		generate_text_for_storage(
+			$message,
+			$uid,
+			$bitfield,
+			$flags,
+			$this->message_bbcode_enabled(),
+			$this->message_magic_url_enabled(),
+			$this->message_smilies_enabled(),
+			true,
+			true,
+			true,
+			true,
+			'phpbb_boardrules_message'
+		);
 
 		// Set the message to our data array
 		$this->data['rule_message'] = $message;
